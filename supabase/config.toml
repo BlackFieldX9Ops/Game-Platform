@@ -1,0 +1,14 @@
+project_id = "blyrykwbgfyhsqicfiuf"
+
+[api]
+# O schema "gp" fica fora da API automática: todo acesso passa pela função "api".
+schemas = ["public"]
+
+[db]
+major_version = 17
+
+[functions.api]
+# A função confere o próprio login (token assinado); não usa o Supabase Auth.
+verify_jwt = false
+entrypoint = "./functions/api/index.js"
+import_map = "./functions/api/deno.json"

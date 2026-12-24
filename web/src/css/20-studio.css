@@ -1,0 +1,437 @@
+/* ---------- Game Studio ---------- */
+.st-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.st-head .sub {
+  margin: 0;
+}
+.warnbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(90deg, #fbbf2418, #8b5cf615);
+  border: 1px solid #fbbf2435;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.warnbar > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--warn);
+}
+.warnbar div {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(12px * var(--ts, 1));
+  color: var(--fg);
+  line-height: 1.4;
+}
+.warnbar b {
+  display: block;
+  color: var(--fg);
+  font-size: calc(12.5px * var(--ts, 1));
+}
+.editbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--soft);
+  border: 1px solid var(--soft2);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: calc(12.5px * var(--ts, 1));
+}
+.editbar svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+.sc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.sc > h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: calc(13.5px * var(--ts, 1));
+}
+.sc > h3 i {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-style: normal;
+}
+.sc > h3 i svg {
+  width: 15px;
+  height: 15px;
+}
+.sc > h3 small {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: calc(11.5px * var(--ts, 1));
+}
+.sc label.f:first-of-type {
+  margin-top: 0;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.cvu {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  border: 1.5px dashed var(--line2);
+  border-radius: 16px;
+  background: var(--surface2);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.cvu.over {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.cvu.vazio {
+  aspect-ratio: 2.2/1;
+}
+.cvu .ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts, 1));
+}
+.cvu .ph svg {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+.cvu .ph b {
+  color: var(--fg);
+  font-size: calc(13px * var(--ts, 1));
+}
+.cvu img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cvu .acts {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+}
+.cvu .acts button {
+  background: #100e17cc;
+  border: 1px solid #ffffff33;
+  border-radius: 10px;
+  height: 32px;
+  padding: 0 11px;
+  font-weight: 700;
+  font-size: calc(12px * var(--ts, 1));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(6px);
+}
+.cvu .acts svg {
+  width: 14px;
+  height: 14px;
+}
+.dz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px dashed var(--line2);
+  border-radius: 16px;
+  padding: 20px 14px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--surface2);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.dz.over {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.dz > svg {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+.dz b {
+  color: var(--fg);
+  font-size: calc(13.5px * var(--ts, 1));
+}
+.dz span {
+  font-size: calc(12px * var(--ts, 1));
+}
+.fmt {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2px;
+}
+.fmt i {
+  font-style: normal;
+  font-weight: 800;
+  font-size: calc(10.5px * var(--ts, 1));
+  letter-spacing: 0.04em;
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: var(--surface3);
+  border: 1px solid var(--line2);
+  color: var(--tint);
+}
+.fileok {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface2);
+  border: 1px solid #34d39944;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+.fileok > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--ok);
+}
+.fileok div {
+  flex: 1;
+  min-width: 0;
+}
+.fileok b {
+  display: block;
+  font-size: calc(13px * var(--ts, 1));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fileok small {
+  color: var(--muted);
+  font-size: calc(11.5px * var(--ts, 1));
+}
+.ed {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0f21;
+}
+.ed-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-size: calc(11.5px * var(--ts, 1));
+  color: var(--muted);
+}
+.ed-bar .dots {
+  display: flex;
+  gap: 5px;
+  margin-right: 2px;
+}
+.ed-bar .dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--surface3);
+}
+.ed-bar span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ed-bar button {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: calc(12px * var(--ts, 1));
+  padding: 4px 6px;
+}
+.ed-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  height: min(52vh, 420px);
+  min-height: 300px;
+}
+#gut {
+  margin: 0;
+  padding: 12px 8px 12px 12px;
+  overflow: hidden;
+  text-align: right;
+  color: #4b5388;
+  font: 12px/1.65 var(--mono);
+  user-select: none;
+  border-right: 1px solid var(--line);
+  background: #0d1226;
+  white-space: pre;
+}
+#sCode {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 12px;
+  font: 12px/1.65 var(--mono);
+  color: transparent;
+  caret-color: #fff;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+  z-index: 1;
+}
+#sCode::selection {
+  background: #8b5cf655;
+}
+.hlw {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+}
+#hl {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 12px;
+  font: 12px/1.65 var(--mono);
+  color: #dfe3ff;
+  white-space: pre;
+  overflow: hidden;
+  tab-size: 2;
+  pointer-events: none;
+}
+#hl i {
+  font-style: normal;
+}
+.hc {
+  color: #6b7299;
+}
+.hs {
+  color: #86efac;
+}
+.ht {
+  color: var(--tint);
+}
+.hk {
+  color: #f0abfc;
+}
+.hn {
+  color: #fbbf24;
+}
+#sCode::placeholder {
+  color: #555d91;
+}
+.lchips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.lchip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: calc(13px * var(--ts, 1));
+  text-align: left;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.lchip i {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line2);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: transparent;
+}
+.lchip i svg {
+  width: 13px;
+  height: 13px;
+}
+.lchip[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.lchip[aria-pressed='true'] i {
+  background: var(--accent2);
+  border-color: var(--accent);
+  color: #fff;
+}
+.actbar {
+  position: sticky;
+  bottom: -24px;
+  margin: 6px calc(var(--gut) * -1) -24px;
+  padding: 14px var(--gut) 14px;
+  background: linear-gradient(180deg, #100e1700, var(--bg) 32%);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 8px;
+  z-index: 2;
+}
+.actbar .btn {
+  padding: 0 8px;
+  min-width: 0;
+}
+.draft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px dashed var(--line2);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.draft .body {
+  flex: 1;
+  min-width: 0;
+}

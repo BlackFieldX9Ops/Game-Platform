@@ -1,0 +1,33 @@
+name: Publicar servidor
+
+# Atualiza a função "api" e o banco no Supabase. Precisa dos segredos SUPABASE_ACCESS_TOKEN e SUPABASE_DB_PASSWORD.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['supabase/**', '.github/workflows/servidor.yml']
+
+concurrency: servidor
+
+jobs:
+  servidor:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJETO: blyrykwbgfyhsqicfiuf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Conferir segredos
+        id: s
+        run: |
+          if [ -n "$SUPABASE_ACCESS_TOKEN" ] && [ -n "$SUPABASE_DB_PASSWORD" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Segredos do Supabase não configurados: o servidor não foi atualizado. Veja docs/PUBLICAR.md."; fi
+      - name: Banco de dados
+        if: steps.s.outputs.ok
+        run: supabase link --project-ref "$PROJETO" && supabase db push --yes
+      - name: Função api
+        if: steps.s.outputs.ok
+        run: supabase functions deploy api --project-ref "$PROJETO" --no-verify-jwt --use-api
