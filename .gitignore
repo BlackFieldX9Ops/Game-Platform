@@ -1,9 +1,7 @@
 node_modules/
-app/android/
-server/data/
-*.db
-*.db-shm
-*.db-wal
+web/dist/
 .env
-*.keystore
-!app/keystore/debug.keystore
+*.log
+android/android/
+android/www/
+.DS_Store

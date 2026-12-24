@@ -1,0 +1,433 @@
+/* ---------- chat e comunidade ---------- */
+.social {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+.social button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: calc(11.5px * var(--ts, 1));
+  color: var(--fg);
+}
+.social button svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.avatar.sm {
+  width: 40px;
+  height: 40px;
+  font-size: calc(15px * var(--ts, 1));
+  border-width: 1.5px;
+}
+.avatar.xs {
+  width: 28px;
+  height: 28px;
+  font-size: calc(12px * var(--ts, 1));
+  border-width: 1px;
+}
+.plist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.post {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.post .ph {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.post .ph .body {
+  flex: 1;
+  min-width: 0;
+}
+.post .ph .body b,
+.post .ph .body span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.post .pt {
+  font-size: calc(14px * var(--ts, 1));
+  line-height: 1.45;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.mn {
+  color: var(--tint);
+  font-weight: 700;
+}
+.chip.sm {
+  min-height: 28px;
+  padding: 0 12px;
+  font-size: calc(11.5px * var(--ts, 1));
+}
+.gref {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: calc(12.5px * var(--ts, 1));
+  text-align: left;
+  color: var(--fg);
+}
+.gref svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex: none;
+}
+.gref span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gref.off {
+  opacity: 0.65;
+}
+.pa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pa button:not(.del) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: calc(12px * var(--ts, 1));
+  color: var(--muted);
+}
+.pa button svg {
+  width: 15px;
+  height: 15px;
+}
+.pa button.on {
+  color: #f472b6;
+  border-color: #f472b6;
+}
+.pa button.on svg {
+  fill: #f472b6;
+}
+.pa button[aria-pressed='true']:not(.on) {
+  color: #fff;
+  background: var(--accent2);
+  border-color: var(--accent);
+}
+.pa .del {
+  margin-left: auto;
+}
+.cms {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cm {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: calc(13px * var(--ts, 1));
+}
+.cm .body {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+.sp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px;
+  color: var(--fg);
+}
+.sp .body,
+.conv .body {
+  flex: 1;
+  min-width: 0;
+}
+.sp .body b,
+.sp .body span,
+.conv .body b,
+.conv .body span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spc {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #6d3df0, #22d3ee);
+  overflow: hidden;
+}
+.spc svg {
+  width: 24px;
+  height: 24px;
+  color: #fff;
+}
+.spc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.spc.lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+}
+.sphead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sphead .body {
+  min-width: 0;
+}
+.sphead .body span {
+  display: block;
+}
+.conv {
+  width: 100%;
+  text-align: left;
+  color: var(--fg);
+}
+.conv .cmeta,
+.li .cmeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: none;
+}
+.dot2 {
+  font-style: normal;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--accent2);
+  color: #fff;
+  font-size: calc(11px * var(--ts, 1));
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+}
+.av-wrap {
+  position: relative;
+  flex: none;
+}
+.av-wrap .sd {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border: 2px solid var(--surface);
+}
+.bub .who {
+  display: block;
+  font-size: calc(11px * var(--ts, 1));
+  color: var(--tint);
+  margin-bottom: 2px;
+}
+.bub .mimg {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+.bub .gref {
+  margin-top: 6px;
+  background: #100e1766;
+}
+.cbar {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding: 8px 0;
+  align-items: center;
+}
+.cbar .in {
+  min-width: 0;
+}
+.cbar .ib {
+  flex: none;
+}
+.atts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.att {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: calc(12px * var(--ts, 1));
+  font-weight: 700;
+}
+.att img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.att button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--fg);
+}
+.att button svg {
+  width: 12px;
+  height: 12px;
+}
+.gpick .chips {
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.chat {
+  max-height: none;
+}
+
+/* ---------- deslizar para apagar aviso ---------- */
+.swp {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-width: 0;
+}
+.swp.pull {
+  background: #7f1d1d;
+}
+.li .body > b.wr {
+  white-space: normal;
+}
+.swp::after {
+  content: 'Apagar';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 800;
+  font-size: calc(13px * var(--ts, 1));
+  color: #fecaca;
+  opacity: 0;
+}
+.swp.pull::after {
+  opacity: 1;
+}
+.swc {
+  touch-action: pan-y;
+  will-change: transform;
+  background: var(--bg);
+}
+.swc .li {
+  margin: 0;
+}
+
+/* ---------- jogo: menu compacto e cadeado ---------- */
+#player .pexit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px 0 8px;
+  border-radius: 12px;
+  background: #100e17cc;
+  border: 1px solid #ffffff33;
+  font-weight: 800;
+  font-size: calc(13px * var(--ts, 1));
+  color: #fff;
+}
+#player .pexit svg {
+  width: 16px;
+  height: 16px;
+}
+#pLock {
+  background: #100e17cc;
+  border: 1px solid #ffffff33;
+  border-radius: 12px;
+  color: #fff;
+}
+#pLock svg {
+  width: 17px;
+  height: 17px;
+}
+#pLock.on {
+  background: var(--accent2);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px #8b5cf688;
+}
+
+/* ---------- avisos compactos (corrige a seta gigante) ---------- */
+.li .chv {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--muted);
+}
+.swc .li {
+  width: 100%;
+  box-sizing: border-box;
+}
+.swc button.li {
+  font: inherit;
+}
+.li > .note {
+  flex: none;
+  white-space: nowrap;
+}

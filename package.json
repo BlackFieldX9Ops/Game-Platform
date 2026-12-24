@@ -1,0 +1,26 @@
+{
+  "name": "game-platform",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "node web/build.mjs",
+    "dev": "npm run build && node --watch-path=supabase --watch-path=web/dist tests/dev-server.mjs",
+    "test": "node tests/run.mjs api",
+    "test:app": "npm run build && node tests/run.mjs app",
+    "format": "prettier --write supabase/functions tests scripts web/build.mjs \"web/src/js/*.js\" \"web/src/css/*.css\""
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "jszip": "^3.10.1",
+    "playwright-core": "^1.50.0",
+    "postgres": "3.4.7",
+    "prettier": "^3.4.0",
+    "web-push": "3.6.7",
+    "ws": "^8.18.0"
+  },
+  "prettier": { "singleQuote": true, "printWidth": 140, "arrowParens": "avoid" }
+}

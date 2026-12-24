@@ -1,0 +1,122 @@
+/* ---------- progresso e missões ---------- */
+.xpc .big {
+  font-size: calc(30px * var(--ts, 1));
+  line-height: 1.1;
+  display: block;
+}
+.panel.mini {
+  margin-top: 14px;
+}
+.panel.mini .row {
+  gap: 10px;
+}
+.mlist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mis {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mis.ok {
+  border-color: #34d39944;
+}
+.mtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mgame {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: calc(11.5px * var(--ts, 1));
+  font-weight: 700;
+  color: var(--muted);
+}
+.mgame .cover {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  flex: none;
+  aspect-ratio: 1;
+}
+.mgame .cover svg {
+  width: 60%;
+  height: 60%;
+}
+.mgame .cover .tag {
+  display: none;
+}
+.mgame span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mprog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(11.5px * var(--ts, 1));
+  color: var(--muted);
+}
+.mprog .bar-xp {
+  flex: 1;
+}
+.mprog span {
+  flex: none;
+  white-space: nowrap;
+}
+.mfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.mfoot .badge svg {
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+}
+
+/* ---------- missões do criador (Studio) ---------- */
+.mform {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.mgrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mgrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: calc(11.5px * var(--ts, 1));
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 0;
+}
+.mgrid .in {
+  min-width: 0;
+}
+@media (max-width: 360px) {
+  .mgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

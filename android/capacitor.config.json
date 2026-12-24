@@ -1,0 +1,7 @@
+{
+  "appId": "com.gameplatform.app",
+  "appName": "Game Platform",
+  "webDir": "../web/dist",
+  "backgroundColor": "#100e17",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+}

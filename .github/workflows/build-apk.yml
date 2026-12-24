@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    # Mudanças só na interface (web/) chegam ao app sozinhas, sem APK novo.
     paths:
-      - 'app/**'
+      - 'android/**'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -16,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: app
+        working-directory: android
     steps:
       - uses: actions/checkout@v4
 
@@ -29,20 +30,14 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Definir o servidor padrão do app
-        env:
-          SERVER_URL: ${{ vars.SERVER_URL }}
-        run: |
-          # Sem a variável, o app oficial já nasce apontando para o servidor central.
-          [ -n "$SERVER_URL" ] || SERVER_URL="https://game-platform-dgvz.onrender.com"
-          sed -i "s|<meta name=\"gp-server\" content=\"\">|<meta name=\"gp-server\" content=\"$SERVER_URL\">|" www/index.html
-          grep -q "name=\"gp-server\" content=\"$SERVER_URL\"" www/index.html || { echo "Servidor padrão não foi gravado no app"; exit 1; }
-          echo "Servidor padrão: $SERVER_URL"
-
-      - name: Registrar o número desta versão no app
+      - name: Montar a interface do app
+        working-directory: .
         env:
           BUILD: ${{ github.run_number }}
-        run: sed -i "s|<meta name=\"gp-build\" content=\"\">|<meta name=\"gp-build\" content=\"$BUILD\">|; s|<meta name=\"gp-repo\" content=\"[^\"]*\">|<meta name=\"gp-repo\" content=\"${{ github.repository }}\">|" www/index.html
+        run: |
+          npm ci
+          node web/build.mjs
+          grep -q 'name="gp-build" content="'"$BUILD"'"' web/dist/index.html || { echo "Número da versão não foi gravado"; exit 1; }
 
       - name: Instalar dependências
         run: |
@@ -113,59 +108,65 @@ jobs:
           grep -E "compileSdkVersion|targetSdkVersion|minSdkVersion" "$V"
           grep -q "targetSdkVersion = 36" "$V" || { echo "targetSdk 36 não foi aplicado"; exit 1; }
 
-      - name: Usar a chave fixa e numerar a versão (permite atualizar por cima)
+      - name: Assinatura e número da versão
         env:
           BUILD: ${{ github.run_number }}
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          mkdir -p ~/.android
-          cp keystore/debug.keystore ~/.android/debug.keystore
+          # Com os segredos, usa a sua chave (só você assina). Sem eles, usa a chave de TESTE, que é pública.
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/app.keystore"
+            echo "KS_FILE=$RUNNER_TEMP/app.keystore" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Sem o segredo ANDROID_KEYSTORE: APK assinado com a chave pública de teste. Veja docs/PUBLICAR.md."
+            echo "KS_FILE=$PWD/keystore/teste.keystore" >> "$GITHUB_ENV"; KEYSTORE_PASS=android; KEY_ALIAS=androiddebugkey
+          fi
+          echo "KS_PASS=$KEYSTORE_PASS" >> "$GITHUB_ENV"; echo "KS_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
           cat >> android/app/build.gradle <<'GRADLE'
 
           android {
               signingConfigs {
-                  debug {
-                      storeFile file('../../keystore/debug.keystore')
-                      storePassword 'android'
-                      keyAlias 'androiddebugkey'
-                      keyPassword 'android'
+                  loja {
+                      storeFile file(System.getenv('KS_FILE'))
+                      storePassword System.getenv('KS_PASS')
+                      keyAlias System.getenv('KS_ALIAS')
+                      keyPassword System.getenv('KS_PASS')
                   }
               }
-              buildTypes {
-                  debug {
-                      debuggable false
-                  }
-              }
+              buildTypes { release { signingConfig signingConfigs.loja } }
           }
           GRADLE
-          sed -i -E "s/versionCode [0-9]+/versionCode $BUILD/; s/versionName \"[^\"]*\"/versionName \"1.2.$BUILD\"/" android/app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode $BUILD/; s/versionName \"[^\"]*\"/versionName \"2.0.$BUILD\"/" android/app/build.gradle
           grep -n "versionCode\|versionName" android/app/build.gradle
 
       - name: Gerar ícones e tela de abertura
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#0a1133' --splashBackgroundColor '#0a1133'
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#100e17' --splashBackgroundColor '#100e17'
 
       - name: Copiar o app para o Android
         run: npx cap sync android
 
       - name: Compilar o APK
-        working-directory: app/android
+        working-directory: android/android
         run: |
           chmod +x gradlew
           # O download do Gradle (GitHub/services.gradle.org) às vezes dá 504 ou timeout; tenta de novo.
           for i in 1 2 3 4 5; do
-            ./gradlew assembleDebug && exit 0
+            ./gradlew assembleRelease && exit 0
             echo "gradle falhou (tentativa $i); aguardando para tentar de novo"
             sleep $((i * 30))
           done
           exit 1
 
-      - name: Conferir que a assinatura é a chave fixa
+      - name: Conferir a assinatura do APK
         run: |
-          APK=android/app/build/outputs/apk/debug/app-debug.apk
-          WANT=$(keytool -list -v -keystore keystore/debug.keystore -storepass android 2>/dev/null | grep -m1 'SHA256:' | sed 's/.*SHA256: *//' | tr -d ':' | tr 'a-f' 'A-F')
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          WANT=$(keytool -list -v -keystore "$KS_FILE" -storepass "$KS_PASS" -alias "$KS_ALIAS" 2>/dev/null | grep -m1 'SHA256:' | sed 's/.*SHA256: *//' | tr -d ':' | tr 'a-f' 'A-F')
           SIGNER=$(ls "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/*/apksigner | sort -V | tail -1)
           GOT=$("$SIGNER" verify --print-certs "$APK" | grep -m1 'SHA-256 digest' | sed 's/.*: *//' | tr -d ':' | tr 'a-f' 'A-F')
           echo "esperada: $WANT"; echo "do APK:   $GOT"
-          [ -n "$WANT" ] && [ "$WANT" = "$GOT" ] || { echo "A assinatura do APK não é a da chave fixa"; exit 1; }
+          [ -n "$WANT" ] && [ "$WANT" = "$GOT" ] || { echo "A assinatura do APK não é a esperada"; exit 1; }
           AAPT=$(ls "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/*/aapt2 | sort -V | tail -1)
           if "$AAPT" dump badging "$APK" | grep -q "application-debuggable"; then echo "O APK saiu depurável (qualquer um poderia abrir os dados do app)"; exit 1; fi
           echo "APK não depurável: ok"
@@ -174,7 +175,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: game-platform-apk
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/android/app/build/outputs/apk/release/app-release.apk
 
       - name: Publicar o APK no link fixo
         working-directory: .
@@ -182,10 +183,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cp app/android/app/build/outputs/apk/debug/app-debug.apk game-platform.apk
+          cp android/android/app/build/outputs/apk/release/app-release.apk game-platform.apk
           gh release delete apk-latest --yes --cleanup-tag || true
           gh release create apk-latest game-platform.apk \
             --target "${{ github.sha }}" \
             --prerelease \
             --title "APK mais recente" \
-            --notes "Build ${{ github.run_number }}. APK de teste do Game Platform. Baixe o arquivo game-platform.apk no celular Android e abra para instalar. O Android pede para permitir a instalação de apps desconhecidos."
+            --notes "Build ${{ github.run_number }}. Game Platform para Android. Baixe o arquivo game-platform.apk no celular Android e abra para instalar. O Android pede para permitir a instalação de apps desconhecidos."
